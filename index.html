@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXON_CYBERX | Unified Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00ff41;
+            --dark-bg: #050505;
+            --glass: rgba(15, 15, 15, 0.98);
+            --glow: 0 0 20px rgba(0, 255, 65, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--dark-bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        canvas { position: fixed; inset: 0; z-index: 1; opacity: 0.3; pointer-events: none; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(15px);
+            border-bottom: 2px solid rgba(0, 255, 65, 0.1); z-index: 1000;
+        }
+        .logo { font-family: 'Orbitron'; color: var(--primary-green); font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; }
+        
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { 
+            text-decoration: none; color: #fff; font-size: 0.8rem; font-weight: 700; 
+            text-transform: uppercase; transition: 0.3s; cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-green); text-shadow: var(--glow); }
+
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 6px; }
+        .hamburger span { width: 30px; height: 3px; background: var(--primary-green); }
+
+        /* --- Page Control --- */
+        .page { display: none; padding: 140px 8% 60px; min-height: 100vh; position: relative; z-index: 10; animation: fadeIn 0.5s ease; }
+        .page.active { display: flex; flex-direction: column; justify-content: center; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- UI Elements --- */
+        .section-title { font-family: 'Orbitron'; color: var(--primary-green); font-size: 2.5rem; margin-bottom: 40px; text-align: center; text-transform: uppercase; }
+        .glass-card { background: var(--glass); padding: 40px; border-radius: 20px; border: 1px solid rgba(0, 255, 65, 0.1); max-width: 900px; margin: 0 auto; width: 100%; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        
+        .cta-btn { 
+            padding: 15px 35px; background: var(--primary-green); color: #000; border: none; 
+            font-family: 'Orbitron'; font-weight: 900; cursor: pointer; transition: 0.4s; text-transform: uppercase;
+        }
+        .cta-btn:hover { box-shadow: var(--glow); transform: scale(1.05); }
+
+        .input-field { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 8px; margin-bottom: 20px; }
+
+        /* --- Mobile --- */
+        @media (max-width: 900px) {
+            .hamburger { display: flex; }
+            .nav-links { 
+                display: none; position: absolute; top: 100%; left: 0; width: 100%; 
+                background: #000; flex-direction: column; padding: 40px 0; border-bottom: 1px solid #222;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { margin: 15px 0; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo">NEXON_CYBERX</div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showPage('home')" id="link-home">Home</a></li>
+            <li><a onclick="showPage('about')" id="link-about">About</a></li>
+            <li><a onclick="showPage('mission')" id="link-mission">Mission</a></li>
+            <li><a onclick="showPage('contact')" id="link-contact">Contact</a></li>
+            <li><a onclick="showPage('join')" style="background: var(--primary-green); color:#000; padding: 8px 15px; border-radius: 4px;">Join Now</a></li>
+        </ul>
+    </nav>
+
+    <main id="home" class="page active">
+        <div style="text-align: center;">
+            <h1 style="font-family: 'Orbitron'; font-size: 4rem; margin-bottom: 20px;">SYSTEM <span>ACTIVE</span></h1>
+            <p style="font-size: 1.2rem; color: #aaa; margin-bottom: 40px;">Advanced Cyber Security & Tactical Intelligence Laboratory.</p>
+            <button class="cta-btn" onclick="showPage('join')">Initiate Enlistment</button>
+        </div>
+    </main>
+
+    <section id="about" class="page">
+        <h2 class="section-title">Laboratory Intel</h2>
+        <div class="glass-card grid-2">
+            <div>
+                <h3 style="color: var(--primary-green); margin-bottom: 15px;">IDENTITY</h3>
+                <p style="color: #ccc; line-height: 1.8;">Nexon_CyberX is a strategic research unit focused on offensive security testing and digital sovereignty in Ethiopia.</p>
+            </div>
+            <div>
+                <h3 style="color: var(--primary-green); margin-bottom: 15px;">OPERATIONS</h3>
+                <p style="color: #ccc; line-height: 1.8;">We specialize in identifying critical system vulnerabilities and training elite technical operators.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="page">
+        <h2 class="section-title">Our Mission</h2>
+        <div class="glass-card">
+            <div style="margin-bottom: 30px;">
+                <h3 style="border-left: 4px solid var(--primary-green); padding-left: 15px; margin-bottom: 10px;">INDEPENDENCE</h3>
+                <p style="color: #ccc;">To build home-grown security infrastructure that reduces reliance on foreign technology.</p>
+            </div>
+            <div>
+                <h3 style="border-left: 4px solid var(--primary-green); padding-left: 15px; margin-bottom: 10px;">ELITE TRAINING</h3>
+                <p style="color: #ccc;">Providing the top 1% of technical talent with world-class cyber warfare skills.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="page">
+        <h2 class="section-title">Establish Contact</h2>
+        <div class="glass-card grid-2">
+            <div>
+                <input type="text" placeholder="Agent Alias" class="input-field">
+                <textarea placeholder="Your Message" rows="5" class="input-field"></textarea>
+                <button class="cta-btn" style="width: 100%;">Transmit Signal</button>
+            </div>
+            <div style="padding: 20px;">
+                <p style="margin-bottom: 15px;">📍 Addis Ababa, Ethiopia</p>
+                <p style="margin-bottom: 15px;">📞 +251 981 990 699</p>
+                <p>📧 tebarekmuaz@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="join" class="page">
+        <h2 class="section-title">Academy Enlistment</h2>
+        <div class="glass-card" style="max-width: 500px; text-align: center;">
+            <p style="margin-bottom: 30px; color: #888;">Enter your identification to access the learning terminal.</p>
+            <input type="text" id="cadetName" placeholder="Full Name / Alias" class="input-field">
+            <button class="cta-btn" style="width: 100%;" onclick="startLearning()">Authorize Access</button>
+        </div>
+    </section>
+
+    <script>
+        // Page Switching Logic
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Remove active class from links
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            if(document.getElementById('link-'+pageId)) {
+                document.getElementById('link-'+pageId).classList.add('active');
+            }
+            
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function startLearning() {
+            const name = document.getElementById('cadetName').value;
+            if(name) {
+                alert("Welcome Cadet " + name.toUpperCase() + ". Terminal Access Granted.");
+                // እዚህ ጋር ወደ Learning ገጽ መውሰድ ትችላለህ
+            } else {
+                alert("Identification Required.");
+            }
+        }
+
+        // Particle Background Animation
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let particles = Array.from({length: 50}, () => ({
+            x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+            vx: (Math.random()-0.5)*0.6, vy: (Math.random()-0.5)*0.6
+        }));
+
+        function animate() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff41';
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+                if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
